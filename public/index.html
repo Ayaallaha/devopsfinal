@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر مُستدام الإلكتروني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 60px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background-color: #1a252f;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 15px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        nav button:hover, nav button.active {
+            color: white;
+            background-color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .controls input, .controls select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+            font-size: 14px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #219150;
+        }
+
+        .cart-wrapper {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-minus {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            margin-left: 10px;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 22px;
+            color: var(--primary-color);
+        }
+
+        .btn-order {
+            background-color: var(--primary-color);
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .order-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #7f8c8d;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .order-item-detail {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #888;
+            padding: 40px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>متجر مُستدام الإلكتروني</h1>
+        <p>مشروع الـ DevOps الاحترافي لتطبيقات الويب آمنة الحجم</p>
+    </header>
+
+    <nav>
+        <button id="nav-store" class="active" onclick="switchPage('store')">المتجر الرئيسي 🏪</button>
+        <button id="nav-cart" onclick="switchPage('cart')">سلة التسوق 🛒 (<span id="cart-count">0</span>)</button>
+        <button id="nav-orders" onclick="switchPage('orders')">أرشيف الطلبات 📄</button>
+    </nav>
+
+    <div class="container">
+        <section id="section-store" class="page-section active">
+            <div class="controls">
+                <input type="text" id="searchInp" placeholder="ابحث عن منتج محدد..." oninput="fetchProducts()">
+                <select id="categorySel" onchange="fetchProducts()">
+                    <option value="">كل الفئات المتاحة</option>
+                    <option value="أثاث">أثاث ومكتب</option>
+                    <option value="إضاءة">أنظمة إضاءة</option>
+                    <option value="نباتات">نباتات زينة بيئية 🌿</option>
+                    <option value="أدوات مكتبية">أدوات مكتبية مستدامة 📝</option>
+                </select>
+            </div>
+            <div class="products-grid" id="productsContainer"></div>
+        </section>
+
+        <section id="section-cart" class="page-section">
+            <div class="cart-wrapper">
+                <h2 style="margin-bottom: 20px; text-align: center; color: var(--primary-color);">عناصر السلة الحالية</h2>
+                <div id="cartItemsContainer"><p class="no-data">السلة فارغة حالياً</p></div>
+                <div class="cart-total" id="cartTotalContainer" style="display: none;">
+                    <span>المجموع الإجمالي:</span>
+                    <span id="totalPriceAmount">0 $</span>
+                </div>
+                <button class="btn btn-order" id="btnCheckout" style="display: none;" onclick="checkoutOrder()">إتمام الطلب الآن والشحن 🚀</button>
+            </div>
+        </section>
+
+        <section id="section-orders" class="page-section">
+            <h2 style="margin-bottom: 20px; text-align: center; color: var(--primary-color);">سجل الفواتير والطلبات الناجحة (MongoDB)</h2>
+            <div class="orders-list" id="ordersContainer"><p class="no-data">لا توجد طلبات مسجلة بعد</p></div>
+        </section>
+    </div>
+
+    <script>
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`section-${pageName}`).classList.add('active');
+            document.getElementById(`nav-${pageName}`).classList.add('active');
+            if (pageName === 'cart') fetchCart();
+            if (pageName === 'orders') fetchOrders();
+        }
+
+        async function fetchProducts() {
+            const search = document.getElementById('searchInp').value;
+            const category = document.getElementById('categorySel').value;
+            let url = `/api/products?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`;
+            try {
+                const response = await fetch(url);
+                const products = await response.json();
+                const container = document.getElementById('productsContainer');
+                container.innerHTML = '';
+                products.forEach(p => {
+                    container.innerHTML += `
+                        <div class="product-card">
+                            <img src="${p.image}" class="product-img" alt="${p.name}">
+                            <div class="product-info">
+                                <div class="product-title">${p.name}</div>
+                                <div class="product-meta">
+                                    <span class="price">${p.price} $</span>
+                                    <button class="btn" onclick="addToCart('${p._id}')">إضافة للسلة</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {}
+        }
+
+        // تم إزالة دالة الـ alert المزعجة هنا لزيادة سرعة وسلاسة الاستخدام
+        async function addToCart(productId) {
+            try {
+                const response = await fetch('/api/cart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId })
+                });
+                const data = await response.json();
+                updateCartUI(data.cart);
+            } catch (err) {
+                console.error("تعذر إضافة المنتج.");
+            }
+        }
+
+        async function fetchCart() {
+            try {
+                const res = await fetch('/api/cart');
+                const existingCart = await res.json();
+                updateCartUI(existingCart);
+            } catch(e) {}
+        }
+
+        async function removeFromCart(productId) {
+            try {
+                const response = await fetch('/api/cart', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId })
+                });
+                const data = await response.json();
+                updateCartUI(data.cart);
+            } catch (err) {}
+        }
+
+        function updateCartUI(cart) {
+            const container = document.getElementById('cartItemsContainer');
+            const totalContainer = document.getElementById('cartTotalContainer');
+            const totalPriceAmount = document.getElementById('totalPriceAmount');
+            const btnCheckout = document.getElementById('btnCheckout');
+            const cartCount = document.getElementById('cart-count');
+
+            let totalItems = 0;
+            if (!cart || cart.length === 0) {
+                container.innerHTML = '<p class="no-data">السلة فارغة حالياً</p>';
+                totalContainer.style.display = 'none';
+                btnCheckout.style.display = 'none';
+                cartCount.innerText = '0';
+                return;
+            }
+
+            container.innerHTML = '';
+            let totalSum = 0;
+            cart.forEach(item => {
+                if(item.product) {
+                    const itemTotal = item.product.price * item.quantity;
+                    totalSum += itemTotal;
+                    totalItems += item.quantity;
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <button class="btn-minus" onclick="removeFromCart('${item.product._id}')">-</button>
+                                <span style="font-weight:600;">${item.product.name} (x${item.quantity})</span>
+                            </div>
+                            <span style="font-weight:bold; color:var(--accent-color);">${itemTotal} $</span>
+                        </div>
+                    `;
+                }
+            });
+            cartCount.innerText = totalItems;
+            totalPriceAmount.innerText = `${totalSum} $`;
+            totalContainer.style.display = 'flex';
+            btnCheckout.style.display = 'block';
+        }
+
+        async function checkoutOrder() {
+            try {
+                const response = await fetch('/api/orders', { method: 'POST' });
+                const data = await response.json();
+                if(data.error) { alert(data.error); } 
+                else {
+                    updateCartUI([]);
+                    switchPage('orders');
+                }
+            } catch (err) {}
+        }
+
+        async function fetchOrders() {
+            try {
+                const response = await fetch('/api/orders');
+                const orders = await response.json();
+                const container = document.getElementById('ordersContainer');
+                
+                if(!orders || orders.length === 0) {
+                    container.innerHTML = '<p class="no-data">لا توجد طلبات مسجلة بعد في قاعدة البيانات.</p>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                orders.forEach(order => {
+                    let itemsHtml = '';
+                    let orderTotal = 0;
+
+                    if(order.items && order.items.length > 0) {
+                        order.items.forEach(item => {
+                            if(item.product) { 
+                                const cost = item.product.price * item.quantity;
+                                orderTotal += cost;
+                                itemsHtml += `
+                                    <div class="order-item-detail">
+                                        <span>• ${item.product.name} (×${item.quantity})</span>
+                                        <span>${cost} $</span>
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
+                    const formattedDate = new Date(order.date).toLocaleString('ar-EG');
+                    container.innerHTML += `
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span>رقم الفاتورة: <span class="order-id">${order._id}</span></span>
+                                <span>📅 ${formattedDate}</span>
+                            </div>
+                            <div style="margin: 10px 0;">${itemsHtml}</div>
+                            <div style="display:flex; justify-content:space-between; font-weight:bold; color: var(--accent-color); border-top:1px dashed #eee; padding-top:5px;">
+                                <span>الإجمالي المدفوع:</span>
+                                <span>${orderTotal} $</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {}
+        }
+
+        window.onload = async () => {
+            await fetchProducts();
+            await fetchCart();
+        };
+    </script>
+</body>
+</html>
